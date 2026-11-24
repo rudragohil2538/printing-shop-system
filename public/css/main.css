@@ -1,0 +1,204 @@
+/* ==========================================================================
+   PRINTING SHOP CUSTOMER MANAGEMENT SYSTEM
+   File: public/css/main.css
+   Purpose: CSS Variables, Reset, Typography, and Universal Utilities
+   Theme: Commercial Printing Press (Navy, Cyan, Slate, White)
+   ========================================================================== */
+
+:root {
+  /* Brand & Theme Colors (Navy & Cyan Palette) */
+  --color-primary-dark: #0f172a;       /* Deep Navy / Ink Black */
+  --color-primary-navy: #1e293b;       /* Dark Navy for Sidebar */
+  --color-primary-light: #334155;      /* Slate Navy */
+  --color-accent-cyan: #0284c7;        /* Vibrant Cyan Ink Accent */
+  --color-accent-hover: #0369a1;       /* Darker Cyan for Hover */
+  --color-accent-light: #e0f2fe;       /* Subtle Cyan Tint */
+  --color-accent-cyan-glow: rgba(2, 132, 199, 0.18);
+
+  /* Backgrounds & Surfaces */
+  --color-bg-page: #f8fafc;            /* Clean light grey paper background */
+  --color-bg-surface: #ffffff;         /* Pure white card surface */
+  --color-bg-subtle: #f1f5f9;          /* Light grey section fill */
+  --color-border: #e2e8f0;             /* Crisp border lines */
+  --color-border-dark: #cbd5e1;        /* Focused border */
+
+  /* Typography Colors */
+  --color-text-main: #0f172a;          /* Charcoal / High Contrast Body */
+  --color-text-muted: #64748b;         /* Neutral Secondary Text */
+  --color-text-light: #94a3b8;         /* Subdued Captions & Icons */
+  --color-text-inverse: #ffffff;       /* Text on Navy / Primary */
+
+  /* Semantic Feedback Colors */
+  --color-success: #10b981;            /* Paid / Completed / Delivered */
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  
+  --color-warning: #f59e0b;            /* Pending / Partially Paid */
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+
+  --color-info: #0284c7;               /* Processing / In Progress */
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+
+  --color-danger: #ef4444;             /* Cancelled / Overdue / Error */
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-md: 1.125rem;    /* 18px */
+  --font-size-lg: 1.25rem;     /* 20px */
+  --font-size-xl: 1.5rem;      /* 24px */
+  --font-size-2xl: 1.875rem;   /* 30px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --shadow-elevated: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Sidebar Dimension */
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+}
+
+/* Modern CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-page);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+h1 { font-size: var(--font-size-2xl); }
+h2 { font-size: var(--font-size-xl); }
+h3 { font-size: var(--font-size-lg); }
+h4 { font-size: var(--font-size-md); }
+
+p {
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-accent-cyan);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Images & Media */
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Universal Utility Classes */
+.text-muted { color: var(--color-text-muted) !important; }
+.text-light { color: var(--color-text-light) !important; }
+.text-navy  { color: var(--color-primary-dark) !important; }
+.text-cyan  { color: var(--color-accent-cyan) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-danger  { color: var(--color-danger) !important; }
+
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-mono { font-family: var(--font-family-mono); }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.flex-1 { flex: 1 1 0%; }
+.flex-wrap { flex-wrap: wrap; }
+
+.w-full { width: 100%; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
