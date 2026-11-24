@@ -12,6 +12,7 @@ printing-shop-system/
 ├── .gitignore                      # Git exclusion rules
 ├── firebase.json                   # Firebase hosting and Firestore rule mappings
 ├── package.json                    # Project metadata & local dev scripts
+├── server.js                       # Zero-dependency, lightweight local development server
 ├── README.md                       # Documentation & setup guide
 │
 ├── firestore/                      # Database Configuration

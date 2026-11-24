@@ -43,7 +43,8 @@ Follow these steps to demonstrate the system end-to-end for your college viva:
 ### Step 1: Initialize Local Static Server
 Open a terminal in the project directory and run:
 ```bash
-npx serve public -l 5000
+npm start
+# or: node server.js
 ```
 Open `http://localhost:5000` in your browser. The splash router will automatically direct you to `http://localhost:5000/login.html`.
 

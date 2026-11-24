@@ -5,7 +5,7 @@
   "author": "Computer Engineering Student",
   "license": "MIT",
   "scripts": {
-    "start": "npx serve public -l 5000",
+    "start": "node server.js",
     "emulators": "firebase emulators:start --only firestore,auth,hosting"
   }
 }
