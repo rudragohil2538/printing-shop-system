@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Printing Order - Printing Shop Management System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PRINTEX</span>
+          <span class="brand-subtitle">Press Manager</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="nav-group">
+          <span class="nav-group-title">MAIN</span>
+          <a href="dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-title">CUSTOMER MANAGEMENT</span>
+          <a href="customers.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Customer Directory</span>
+          </a>
+          <a href="customer-register.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            <span>Register Customer</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-title">PRINTING ORDERS</span>
+          <a href="orders.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Order Records</span>
+          </a>
+          <a href="order-create.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>New Printing Order</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar">--</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role"><span class="badge badge-staff">STAFF</span></span>
+          </div>
+        </div>
+        <button class="btn-logout-icon" title="Log Out" aria-label="Log Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title-group">
+            <h1>Create Printing Order</h1>
+            <p>Configure printing specifications, calculate pricing, and dispatch job ticket</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="system-status-indicator">
+            <span class="status-dot"></span>
+            <span>Cloud Database Active</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div class="page-action-header">
+          <div>
+            <h2>New Printing Job Specification</h2>
+            <p>Select customer, choose paper materials, specify quantities, and record advance payment.</p>
+          </div>
+          <div>
+            <a href="orders.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Orders</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Split Grid: Form (Left) & Real-Time Pricing Summary (Right) -->
+        <div class="grid-2-col">
+          <!-- LEFT COLUMN: ORDER SPECIFICATION FORM -->
+          <div class="form-card">
+            <form id="order-create-form" novalidate>
+
+              <!-- 1. IDENTIFIERS & CUSTOMER SELECTION -->
+              <div class="form-section">
+                <div class="form-section-header">
+                  <div>
+                    <h3>1. Client Association & Job Identification</h3>
+                    <p>Assign this printing job to a registered client</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="order-id" class="form-label">Order ID (Auto-Generated)</label>
+                      <input type="text" id="order-id" class="form-control font-mono font-semibold" readonly>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="customer-select" class="form-label">Select Client <span class="required">*</span></label>
+                      <select id="customer-select" class="form-control" required>
+                        <option value="">-- Choose Registered Customer --</option>
+                      </select>
+                      <div class="invalid-feedback">Please select a registered customer.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. SERVICE & PRINT SPECIFICATIONS -->
+              <div class="form-section">
+                <div class="form-section-header">
+                  <div>
+                    <h3>2. Print Specifications & Material Choices</h3>
+                    <p>Dimensions, media stock, and ink requirements</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="service-name" class="form-label">Service / Job Title <span class="required">*</span></label>
+                      <input type="text" id="service-name" class="form-control" placeholder="e.g. Executive Visiting Cards" required>
+                      <div class="invalid-feedback">Please enter the service name.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="category-select" class="form-label">Printing Category <span class="required">*</span></label>
+                      <select id="category-select" class="form-control" required>
+                        <option value="Visiting cards">Visiting Cards</option>
+                        <option value="Business cards">Business Cards</option>
+                        <option value="Banners and flex printing">Banners and Flex Printing</option>
+                        <option value="Brochures">Brochures & Catalogs</option>
+                        <option value="Flyers and pamphlets">Flyers & Pamphlets</option>
+                        <option value="Wedding invitations">Wedding & Event Invitations</option>
+                        <option value="Photo printing">Photo & Studio Printing</option>
+                        <option value="Document printing">Document & Project Reports</option>
+                        <option value="Book printing">Book & Booklet Printing</option>
+                        <option value="Custom printing">Custom Specialized Printing</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="paper-size" class="form-label">Paper / Media Size <span class="required">*</span></label>
+                      <select id="paper-size" class="form-control" required>
+                        <option value="A4 (210 x 297 mm)">A4 (210 &times; 297 mm)</option>
+                        <option value="A3 (297 x 420 mm)">A3 (297 &times; 420 mm)</option>
+                        <option value="A5 (148 x 210 mm)">A5 (148 &times; 210 mm)</option>
+                        <option value="12 x 18 inches (Digital)">12 &times; 18 inches (Digital Sheet)</option>
+                        <option value="Visiting Card (3.5 x 2 in)">Visiting Card (3.5 &times; 2 in)</option>
+                        <option value="Custom Banner Roll">Custom Banner Roll (Sq. Ft)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="paper-type" class="form-label">Paper Stock / Material <span class="required">*</span></label>
+                      <select id="paper-type" class="form-control" required>
+                        <option value="Glossy 300 GSM">Glossy 300 GSM (Art Card)</option>
+                        <option value="Matte 350 GSM">Matte 350 GSM (Velvet Touch)</option>
+                        <option value="Bond Paper 80 GSM">Bond Paper 80 GSM (Standard Letter)</option>
+                        <option value="Glossy 170 GSM">Glossy 170 GSM (Brochure Paper)</option>
+                        <option value="Heavy Flex Vinyl">Heavy Flex Vinyl (Outdoor Banner)</option>
+                        <option value="Star Flex Backlit">Star Flex Backlit (Glow Signboard)</option>
+                        <option value="Canvas Textured">Canvas Textured Fine Art</option>
+                        <option value="Self-Adhesive Sticker">Self-Adhesive Sticker Sheet</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="print-type" class="form-label">Print Color Scheme <span class="required">*</span></label>
+                      <select id="print-type" class="form-control" required>
+                        <option value="Color (CMYK)">Full Color (CMYK Digital)</option>
+                        <option value="Black & White">Black & White (Monochrome)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="print-side" class="form-label">Printing Sides <span class="required">*</span></label>
+                      <select id="print-side" class="form-control" required>
+                        <option value="Single-sided">Single-Sided</option>
+                        <option value="Double-sided">Double-Sided</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. QUANTITY & PRICING PARAMETERS -->
+              <div class="form-section">
+                <div class="form-section-header">
+                  <div>
+                    <h3>3. Volume & Pricing Formula</h3>
+                    <p>Enter copies, volume quantity, and base rate</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label for="copies-input" class="form-label">Number of Copies / Pages <span class="required">*</span></label>
+                      <input type="number" id="copies-input" class="form-control" min="1" value="1" required>
+                    </div>
+                  </div>
+
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label for="quantity-input" class="form-label">Quantity / Sets <span class="required">*</span></label>
+                      <input type="number" id="quantity-input" class="form-control" min="1" value="100" required>
+                    </div>
+                  </div>
+
+                  <div class="col-4">
+                    <div class="form-group">
+                      <label for="unit-price-input" class="form-label">Price per Unit / Copy (₹) <span class="required">*</span></label>
+                      <input type="number" id="unit-price-input" class="form-control" min="0" step="0.25" value="2.50" required>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="discount-input" class="form-label">Customer Discount (₹)</label>
+                      <input type="number" id="discount-input" class="form-control" min="0" step="1" value="0">
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="delivery-date-input" class="form-label">Expected Delivery Date <span class="required">*</span></label>
+                      <input type="date" id="delivery-date-input" class="form-control" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. PAYMENT & INSTRUCTIONS -->
+              <div class="form-section">
+                <div class="form-section-header">
+                  <div>
+                    <h3>4. Payment Recording & Production Notes</h3>
+                    <p>Record initial advance and special finishing instructions</p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="payment-method-select" class="form-label">Payment Method</label>
+                      <select id="payment-method-select" class="form-control">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI / QR Code</option>
+                        <option value="Card">Debit / Credit Card</option>
+                        <option value="Net Banking">Net Banking</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="amount-paid-input" class="form-label">Advance / Amount Paid Now (₹)</label>
+                      <input type="number" id="amount-paid-input" class="form-control" min="0" step="1" value="0">
+                      <span class="form-text">Leave 0 if full balance is due upon delivery.</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label for="instructions-input" class="form-label">Special Finishing & Cutting Instructions (Optional)</label>
+                      <textarea id="instructions-input" class="form-control" placeholder="e.g. Thermal matte lamination, round corner die-cutting, center staple binding."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submission Bar -->
+              <div style="display: flex; justify-content: flex-end; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
+                <button type="reset" class="btn btn-outline">Reset Form</button>
+                <button type="submit" id="btn-submit-order" class="btn btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                  <span>Dispatch Printing Job Ticket</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: REAL-TIME DYNAMIC PRICING RECEIPT -->
+          <div>
+            <div class="pricing-summary-card">
+              <h3>
+                <span>Live Pricing Estimate</span>
+                <span class="badge badge-processing">CALCULATOR</span>
+              </h3>
+
+              <div class="pricing-row">
+                <span>Selected Media:</span>
+                <span id="summary-media" class="font-medium">A4 &bull; 80 GSM</span>
+              </div>
+              <div class="pricing-row">
+                <span>Print Mode:</span>
+                <span id="summary-mode" class="font-medium">Single-sided &bull; Color</span>
+              </div>
+              <div class="pricing-row">
+                <span>Total Units Calculated:</span>
+                <span id="summary-units" class="font-mono">100 units</span>
+              </div>
+              <div class="pricing-row">
+                <span>Unit Rate:</span>
+                <span id="summary-rate" class="font-mono">₹ 2.50</span>
+              </div>
+
+              <div class="pricing-divider"></div>
+
+              <div class="pricing-row">
+                <span>Base Subtotal:</span>
+                <span id="summary-subtotal" class="font-mono">₹ 250.00</span>
+              </div>
+              <div class="pricing-row">
+                <span>Customer Discount:</span>
+                <span id="summary-discount" class="font-mono text-danger">- ₹ 0.00</span>
+              </div>
+
+              <div class="pricing-total-box">
+                <span class="pricing-total-label">Grand Total Amount</span>
+                <span id="summary-grand-total" class="pricing-total-val">₹ 250.00</span>
+              </div>
+
+              <div class="pricing-row">
+                <span>Amount Paid Now:</span>
+                <span id="summary-paid" class="font-mono text-success">₹ 0.00</span>
+              </div>
+
+              <div id="summary-balance-pill" class="balance-due-pill unpaid">
+                <span>Balance Due on Delivery:</span>
+                <span id="summary-balance" class="font-mono">₹ 250.00</span>
+              </div>
+
+              <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4; margin-top: 0.5rem;">
+                &bull; Job ticket will be added to the customer's permanent database record.<br>
+                &bull; Balance due will be automatically settled upon final delivery.
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/views/order-form.view.js"></script>
+</body>
+</html>
