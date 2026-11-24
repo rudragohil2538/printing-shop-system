@@ -1,0 +1,11 @@
+{
+  "name": "printing-shop-customer-management-system",
+  "version": "1.0.0",
+  "description": "Professional DBMS Project: Printing Shop Customer and Order Management System using HTML5, CSS3, Vanilla JS (ES Modules), and Cloud Firestore",
+  "author": "Computer Engineering Student",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx serve public -l 5000",
+    "emulators": "firebase emulators:start --only firestore,auth,hosting"
+  }
+}

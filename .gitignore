@@ -1,0 +1,24 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Node / Dependencies (if any local tooling is used)
+node_modules/
+package-lock.json
+
+# Firebase Cache & Emulators
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Environment & Sensitive Keys
+.env
+.env.local
+serviceAccountKey.json
+credentials.json
+
+# IDE & Editor Config
+.vscode/
+.idea/
+*.swp
