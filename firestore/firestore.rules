@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // SECURITY HELPER FUNCTIONS
+    // =========================================================================
+
+    // 1. Checks if the incoming request comes from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    // 2. Safely retrieves the employee document for the authenticated user
+    function getEmployeeData() {
+      return get(/databases/$(database)/documents/employees/$(request.auth.uid)).data;
+    }
+
+    // 3. Checks if the employee is registered and currently active (not suspended)
+    function isActiveEmployee() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/employees/$(request.auth.uid)) &&
+             getEmployeeData().isActive == true;
+    }
+
+    // 4. Checks if the active employee holds the 'admin' role
+    function isAdmin() {
+      return isActiveEmployee() && getEmployeeData().role == 'admin';
+    }
+
+    // 5. Checks if the authenticated user is accessing their own record
+    function isSelf(employeeUid) {
+      return isAuthenticated() && request.auth.uid == employeeUid;
+    }
+
+    // =========================================================================
+    // 1. EMPLOYEES COLLECTION
+    // Holds staff profiles, roles, and operational status.
+    // Passwords are never stored here (managed by Firebase Auth).
+    // =========================================================================
+    match /employees/{employeeUid} {
+      // Any authenticated user can read their own profile, or an active employee can read directory
+      allow read: if isSelf(employeeUid) || isActiveEmployee();
+
+      // Creation allowed during initial bootstrap if no document exists yet, or by an Admin
+      allow create: if (isAuthenticated() && !exists(/databases/$(database)/documents/employees/{employeeUid})) || isAdmin();
+
+      // Only Admins can modify employee roles or deactivate accounts
+      // Employees cannot elevate their own role to 'admin'
+      allow update: if isAdmin() || (
+        isSelf(employeeUid) && 
+        request.resource.data.role == resource.data.role && 
+        request.resource.data.isActive == resource.data.isActive
+      );
+
+      // Only Admins can remove employee profiles
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // 2. CUSTOMERS COLLECTION
+    // Master registry of printing shop clients.
+    // =========================================================================
+    match /customers/{customerId} {
+      // Only active employees can view customer records
+      allow read: if isActiveEmployee();
+
+      // Active employees can register new customers with payload validation
+      allow create: if isActiveEmployee() &&
+                    request.resource.data.customerId is string &&
+                    request.resource.data.customerId.size() > 4 &&
+                    request.resource.data.fullName is string &&
+                    request.resource.data.fullName.size() >= 2 &&
+                    request.resource.data.mobile is string &&
+                    request.resource.data.mobile.size() >= 10 &&
+                    request.resource.data.email is string &&
+                    request.resource.data.totalOrders is number &&
+                    request.resource.data.totalSpent is number;
+
+      // Active employees can update customer details (name, phone, address, notes)
+      allow update: if isActiveEmployee() &&
+                    request.resource.data.customerId == resource.data.customerId;
+
+      // STRICT RBAC: Only authorized Administrators can delete customer records
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // 3. PRINTING ORDERS COLLECTION
+    // Commercial printing job tickets, parameters, and financial records.
+    // =========================================================================
+    match /orders/{orderId} {
+      // Only active employees can view printing orders
+      allow read: if isActiveEmployee();
+
+      // Active employees can book new printing orders with field validation
+      allow create: if isActiveEmployee() &&
+                    request.resource.data.orderId is string &&
+                    request.resource.data.customerId is string &&
+                    request.resource.data.serviceName is string &&
+                    request.resource.data.totalAmount is number &&
+                    request.resource.data.totalAmount >= 0 &&
+                    request.resource.data.orderStatus in ['Pending', 'Processing', 'Ready for Pickup', 'Delivered', 'Cancelled'] &&
+                    request.resource.data.paymentStatus in ['Unpaid', 'Partially Paid', 'Paid'];
+
+      // Active employees can update status or record payments
+      allow update: if isActiveEmployee() &&
+                    request.resource.data.orderId == resource.data.orderId &&
+                    request.resource.data.totalAmount is number;
+
+      // Only Admins can delete order records
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // 4. ACTIVITY LOGS COLLECTION
+    // Immutable audit trail for database traceability.
+    // =========================================================================
+    match /activityLogs/{logId} {
+      // Active employees can read audit logs
+      allow read: if isActiveEmployee();
+
+      // System / active employees can append new logs
+      allow create: if isActiveEmployee() &&
+                    request.resource.data.action is string &&
+                    request.resource.data.performedBy is string;
+
+      // Audit logs are strictly immutable: no updates or deletes permitted
+      allow update, delete: if false;
+    }
+
+  }
+}
