@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Login - Printing Shop Customer Management System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <!-- Left Column: Commercial Printing Branding -->
+    <div class="auth-branding">
+      <div class="auth-branding-header">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PRINTEX</span>
+          <span class="brand-subtitle">Commercial Press System</span>
+        </div>
+      </div>
+
+      <div class="auth-branding-body">
+        <h2>Printing Shop Customer & Order Management</h2>
+        <p>A centralized digital DBMS replacing paper registers with real-time customer history, job specifications, and automated balance calculation.</p>
+
+        <div class="auth-features-list">
+          <div class="auth-feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Centralized Customer Directory & Order History</span>
+          </div>
+          <div class="auth-feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Live Job Tracking (Pending, Processing, Delivered)</span>
+          </div>
+          <div class="auth-feature-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Secured with Role-Based Cloud Firestore Access</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 0.75rem; color: #64748b;">
+        Academic DBMS Project &bull; College Engineering Edition
+      </div>
+    </div>
+
+    <!-- Right Column: Authentication Form -->
+    <div class="auth-form-side">
+      <div class="auth-form-header">
+        <h1>Employee Sign In</h1>
+        <p>Enter your authorized work credentials to access the shop records.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <!-- Email Input -->
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="login-email" class="form-label">Work Email Address <span class="required">*</span></label>
+          <input 
+            type="email" 
+            id="login-email" 
+            class="form-control" 
+            placeholder="employee@printshop.com" 
+            autocomplete="email"
+            required
+          >
+          <div class="invalid-feedback">Please provide a valid work email address.</div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <div class="flex items-center justify-between">
+            <label for="login-password" class="form-label">Password <span class="required">*</span></label>
+            <a href="#" id="forgot-password-link" style="font-size: 0.75rem;">Forgot Password?</a>
+          </div>
+          <input 
+            type="password" 
+            id="login-password" 
+            class="form-control" 
+            placeholder="Enter your password" 
+            autocomplete="current-password"
+            required
+          >
+          <div class="invalid-feedback">Password is required (minimum 6 characters).</div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="margin-top: 1.75rem;">
+          <button type="submit" id="btn-login-submit" class="btn btn-primary w-full">
+            <span>Sign In to Dashboard</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- System First-Time Setup Helper -->
+      <div style="margin-top: 2rem; padding: 0.9rem; background-color: var(--color-bg-page); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.75rem; color: var(--color-text-muted);">
+        <strong style="color: var(--color-primary-dark); display: block; margin-bottom: 0.25rem;">First Time Setup / Admin Registration:</strong>
+        Need to register the initial administrator account? 
+        <a href="#" id="admin-setup-trigger" style="font-weight: 600; text-decoration: underline;">Click here to initialize Admin</a>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Password Reset -->
+  <div id="reset-password-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="card-title">Reset Employee Password</h3>
+        <button type="button" class="btn-icon modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="reset-password-form">
+        <div class="modal-body">
+          <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: 1rem;">
+            Enter your registered employee email address. A password reset link will be sent to your inbox.
+          </p>
+          <div class="form-group">
+            <label for="reset-email" class="form-label">Registered Email Address <span class="required">*</span></label>
+            <input type="email" id="reset-email" class="form-control" placeholder="employee@printshop.com" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close-btn">Cancel</button>
+          <button type="submit" id="btn-reset-submit" class="btn btn-primary">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: First Time Setup / Administrator Registration -->
+  <div id="admin-setup-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="card-title">Initialize Administrator Account</h3>
+        <button type="button" class="btn-icon admin-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="admin-setup-form">
+        <div class="modal-body">
+          <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: 1rem;">
+            Create the primary shop manager account. This account will have full administrative rights to add staff, manage print orders, and configure database records.
+          </p>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="admin-name" class="form-label">Full Name <span class="required">*</span></label>
+            <input type="text" id="admin-name" class="form-control" placeholder="Shop Manager Name" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="admin-email" class="form-label">Admin Work Email <span class="required">*</span></label>
+            <input type="email" id="admin-email" class="form-control" placeholder="admin@printshop.com" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="admin-password" class="form-label">Admin Password <span class="required">*</span></label>
+            <input type="password" id="admin-password" class="form-control" placeholder="Minimum 6 characters" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-phone" class="form-label">Phone Number (Optional)</label>
+            <input type="tel" id="admin-phone" class="form-control" placeholder="9876543210">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline admin-modal-close">Cancel</button>
+          <button type="submit" id="btn-admin-submit" class="btn btn-primary">Create Admin Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script type="module" src="js/views/auth.view.js"></script>
+</body>
+</html>
