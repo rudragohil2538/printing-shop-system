@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Printing Shop Management System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <style>
+    /* Analytics Bar Component */
+    .bar-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      font-size: var(--font-size-xs);
+    }
+    .bar-chart-label {
+      width: 140px;
+      font-weight: var(--font-weight-medium);
+      color: var(--color-primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-chart-track {
+      flex: 1;
+      height: 14px;
+      background-color: var(--color-bg-page);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .bar-chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-accent-cyan), #0369a1);
+      border-radius: var(--radius-full);
+      transition: width 0.8s ease-in-out;
+    }
+    .bar-chart-val {
+      width: 45px;
+      text-align: right;
+      font-weight: var(--font-weight-semibold);
+      font-family: var(--font-family-mono);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PRINTEX</span>
+          <span class="brand-subtitle">Press Manager</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="nav-group">
+          <span class="nav-group-title">MAIN</span>
+          <a href="dashboard.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-title">CUSTOMER MANAGEMENT</span>
+          <a href="customers.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Customer Directory</span>
+          </a>
+          <a href="customer-register.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            <span>Register Customer</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-title">PRINTING ORDERS</span>
+          <a href="orders.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></polyline><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Order Records</span>
+          </a>
+          <a href="order-create.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>New Printing Order</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar">--</div>
+          <div class="user-info">
+            <span class="user-name">Loading...</span>
+            <span class="user-role"><span class="badge badge-staff">STAFF</span></span>
+          </div>
+        </div>
+        <button class="btn-logout-icon" title="Log Out" aria-label="Log Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title-group">
+            <h1>Executive Dashboard</h1>
+            <p>Real-time shop operations, customer registrations, and revenue analytics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="system-status-indicator">
+            <span class="status-dot"></span>
+            <span>Cloud Database Connected</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Welcome Hero Banner -->
+        <div class="card" style="padding: 1.5rem 2rem; background: linear-gradient(135deg, var(--color-primary-dark), #1e293b); color: #ffffff;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2 style="color: #ffffff; font-size: 1.5rem;">Welcome, <span id="dash-greeting-name">Staff</span>!</h2>
+              <p style="color: #94a3b8; font-size: var(--font-size-sm); margin-top: 0.25rem;">
+                Here is your print shop's real-time operational overview for today.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <a href="customer-register.html" class="btn btn-primary btn-sm">
+                <span>+ Register Customer</span>
+              </a>
+              <a href="order-create.html" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.1); color: #ffffff; border-color: rgba(255,255,255,0.2);">
+                <span>+ New Print Order</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Core Metric Statistic Cards -->
+        <div class="stats-grid">
+          <!-- 1. Total Customers -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Total Customers</span>
+              <span id="stat-total-customers" class="stat-value">0</span>
+              <span class="stat-subtext"><strong id="stat-cust-today" class="text-success">+0 today</strong></span>
+            </div>
+          </div>
+
+          <!-- 2. Gross Printing Sales -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Total Gross Sales</span>
+              <span id="stat-total-sales" class="stat-value">₹ 0.00</span>
+              <span class="stat-subtext">Actual order billings</span>
+            </div>
+          </div>
+
+          <!-- 3. Total Orders -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Total Print Orders</span>
+              <span id="stat-total-orders" class="stat-value">0</span>
+              <span class="stat-subtext"><strong id="stat-orders-today" class="text-cyan">0 placed today</strong></span>
+            </div>
+          </div>
+
+          <!-- 4. Outstanding Balance -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Balance Due</span>
+              <span id="stat-total-balance" class="stat-value text-danger">₹ 0.00</span>
+              <span class="stat-subtext">Pending client payments</span>
+            </div>
+          </div>
+
+          <!-- 5. Pending (Queue) -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Pending In Queue</span>
+              <span id="stat-pending-count" class="stat-value">0</span>
+              <span class="stat-subtext">Awaiting press scheduling</span>
+            </div>
+          </div>
+
+          <!-- 6. Processing -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Processing / In Press</span>
+              <span id="stat-processing-count" class="stat-value">0</span>
+              <span class="stat-subtext">Printing & finishing</span>
+            </div>
+          </div>
+
+          <!-- 7. Ready for Pickup -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Ready for Pickup</span>
+              <span id="stat-ready-count" class="stat-value">0</span>
+              <span class="stat-subtext">Awaiting customer collection</span>
+            </div>
+          </div>
+
+          <!-- 8. Delivered / Completed -->
+          <div class="stat-card">
+            <div class="stat-icon-box stat-icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="stat-details">
+              <span class="stat-label">Delivered Orders</span>
+              <span id="stat-delivered-count" class="stat-value">0</span>
+              <span class="stat-subtext">Completed printing jobs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Analytics & Category Breakdown -->
+        <div class="grid-2-col">
+          <!-- Printing Category Breakdown Chart -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>Orders by Printing Category</span>
+              </span>
+            </div>
+            <div class="card-body" id="category-chart-container">
+              <div class="text-muted" style="text-align: center; padding: 2rem;">Loading category distribution...</div>
+            </div>
+          </div>
+
+          <!-- Order Status Distribution -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                <span>Production Workflow Distribution</span>
+              </span>
+            </div>
+            <div class="card-body" id="status-distribution-container">
+              <div class="text-muted" style="text-align: center; padding: 2rem;">Loading production queue distribution...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Customers & Audit Logs -->
+        <div class="grid-half">
+          <!-- Left: Recent Customer Signups -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                <span>Recent Customer Registrations</span>
+              </span>
+              <a href="customers.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-responsive" style="border: none;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Mobile</th>
+                      <th>City</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-customers-tbody">
+                    <tr><td colspan="4" class="text-center text-muted" style="padding: 2rem;">Loading customers...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Recent Printing Activity Logs -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Recent Printing Activities & Audit</span>
+              </span>
+            </div>
+            <div class="card-body" style="padding: 1.25rem 1.5rem;">
+              <div id="recent-activity-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <div class="text-muted text-center" style="padding: 2rem;">Loading audit feed...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/views/dashboard.view.js"></script>
+</body>
+</html>
