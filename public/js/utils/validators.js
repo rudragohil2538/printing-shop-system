@@ -29,7 +29,7 @@ export function validateMobile(phone) {
   // or stripped 10-digit format
   const cleaned = phone.replace(/[\s\-\(\)\+]/g, "");
   const standard10 = /^[6-9]\d{9}$/;
-  
+
   if (cleaned.length === 10) {
     return standard10.test(cleaned);
   } else if (cleaned.length === 12 && cleaned.startsWith("91")) {

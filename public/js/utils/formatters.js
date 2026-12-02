@@ -29,7 +29,7 @@ export function formatCurrency(amount) {
  */
 export function formatDate(dateVal) {
   if (!dateVal) return "—";
-  
+
   let date;
   // Handle Firestore Timestamp object (has .toDate() method)
   if (typeof dateVal.toDate === "function") {

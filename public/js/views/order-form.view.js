@@ -54,7 +54,7 @@ function setupSidebar() {
 
 function setupDefaults() {
   document.getElementById("order-id").value = generateOrderId();
-  
+
   // Default delivery date to tomorrow
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -65,7 +65,7 @@ async function loadCustomerDropdown() {
   const select = document.getElementById("customer-select");
   try {
     allCustomers = await customerService.getAllCustomers();
-    
+
     if (allCustomers.length === 0) {
       select.innerHTML = `<option value="">No registered customers found. Register one first.</option>`;
       toast.warning("Customer Required", "Please register a customer before creating a printing order.");

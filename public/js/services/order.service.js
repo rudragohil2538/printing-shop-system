@@ -6,17 +6,17 @@
  * ==============================================================================
  */
 
-import { 
-  collection, 
-  doc, 
-  getDoc, 
-  getDocs, 
-  setDoc, 
-  updateDoc, 
-  deleteDoc, 
-  query, 
-  where, 
-  orderBy, 
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
   serverTimestamp,
   increment,
   addDoc
@@ -41,7 +41,7 @@ class OrderService {
       const quantity = Number(orderData.quantity) || 1;
       const unitPrice = Number(orderData.unitPrice) || 0;
       const discount = Number(orderData.discount) || 0;
-      
+
       const subtotal = copies * quantity * unitPrice;
       const totalAmount = Math.max(0, subtotal - discount);
       const amountPaid = Number(orderData.amountPaid) || 0;

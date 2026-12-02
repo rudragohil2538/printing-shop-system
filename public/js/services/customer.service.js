@@ -6,17 +6,17 @@
  * ==============================================================================
  */
 
-import { 
-  collection, 
-  doc, 
-  getDoc, 
-  getDocs, 
-  setDoc, 
-  updateDoc, 
-  deleteDoc, 
-  query, 
-  where, 
-  orderBy, 
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
   serverTimestamp,
   addDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -88,8 +88,7 @@ class CustomerService {
       const duplicateResult = await this.checkDuplicate(customerData.mobile, customerData.email);
       if (duplicateResult.isDuplicate) {
         throw new Error(
-          `A customer is already registered with this ${duplicateResult.field}: ${
-            duplicateResult.field === "mobile" ? customerData.mobile : customerData.email
+          `A customer is already registered with this ${duplicateResult.field}: ${duplicateResult.field === "mobile" ? customerData.mobile : customerData.email
           }`
         );
       }
@@ -194,8 +193,7 @@ class CustomerService {
 
       if (duplicateResult.isDuplicate) {
         throw new Error(
-          `Another customer is already using this ${duplicateResult.field}: ${
-            duplicateResult.field === "mobile" ? updatedData.mobile : updatedData.email
+          `Another customer is already using this ${duplicateResult.field}: ${duplicateResult.field === "mobile" ? updatedData.mobile : updatedData.email
           }`
         );
       }
@@ -271,7 +269,7 @@ class CustomerService {
       const customersRef = collection(db, "customers");
       const q = query(customersRef, orderBy("createdAt", "desc"));
       const snapshot = await getDocs(q);
-      
+
       const customers = [];
       snapshot.forEach((docSnap) => {
         customers.push({ id: docSnap.id, ...docSnap.data() });

@@ -9,14 +9,14 @@
 import { initAuthGuard } from "../firebase/auth-state.js";
 import { customerService } from "../services/customer.service.js";
 import { toast } from "../utils/toast.js";
-import { 
-  validateEmail, 
-  validateMobile, 
-  validatePostalCode, 
-  validateRequired, 
-  setFieldInvalid, 
-  setFieldValid, 
-  resetFormValidation 
+import {
+  validateEmail,
+  validateMobile,
+  validatePostalCode,
+  validateRequired,
+  setFieldInvalid,
+  setFieldValid,
+  resetFormValidation
 } from "../utils/validators.js";
 import { generateCustomerId, formatDate } from "../utils/formatters.js";
 

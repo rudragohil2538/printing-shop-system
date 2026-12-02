@@ -47,18 +47,22 @@
   background-color: var(--color-accent-light);
   color: var(--color-accent-cyan);
 }
+
 .stat-icon-emerald {
   background-color: var(--color-success-bg);
   color: var(--color-success);
 }
+
 .stat-icon-amber {
   background-color: var(--color-warning-bg);
   color: var(--color-warning);
 }
+
 .stat-icon-indigo {
   background-color: #e0e7ff;
   color: #4f46e5;
 }
+
 .stat-icon-rose {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
@@ -292,6 +296,7 @@
   color: #ffffff;
   border-color: var(--color-accent-cyan);
 }
+
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
@@ -302,6 +307,7 @@
   background-color: var(--color-primary-dark);
   color: #ffffff;
 }
+
 .btn-navy:hover {
   background-color: var(--color-primary-navy);
 }
@@ -311,6 +317,7 @@
   color: var(--color-text-main);
   border-color: var(--color-border);
 }
+
 .btn-secondary:hover {
   background-color: #e2e8f0;
 }
@@ -320,6 +327,7 @@
   color: var(--color-text-main);
   border-color: var(--color-border-dark);
 }
+
 .btn-outline:hover {
   background-color: var(--color-bg-subtle);
   border-color: var(--color-text-light);
@@ -329,6 +337,7 @@
   background-color: var(--color-danger);
   color: #ffffff;
 }
+
 .btn-danger:hover {
   background-color: #dc2626;
 }
@@ -338,6 +347,7 @@
   color: var(--color-danger);
   border-color: var(--color-danger-border);
 }
+
 .btn-danger-outline:hover {
   background-color: var(--color-danger-bg);
 }
@@ -370,7 +380,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -511,23 +523,44 @@
   padding: 0.2rem;
 }
 
-.toast-success { border-left-color: var(--color-success); }
-.toast-success .toast-icon { color: var(--color-success); }
+.toast-success {
+  border-left-color: var(--color-success);
+}
 
-.toast-error { border-left-color: var(--color-danger); }
-.toast-error .toast-icon { color: var(--color-danger); }
+.toast-success .toast-icon {
+  color: var(--color-success);
+}
 
-.toast-warning { border-left-color: var(--color-warning); }
-.toast-warning .toast-icon { color: var(--color-warning); }
+.toast-error {
+  border-left-color: var(--color-danger);
+}
 
-.toast-info { border-left-color: var(--color-accent-cyan); }
-.toast-info .toast-icon { color: var(--color-accent-cyan); }
+.toast-error .toast-icon {
+  color: var(--color-danger);
+}
+
+.toast-warning {
+  border-left-color: var(--color-warning);
+}
+
+.toast-warning .toast-icon {
+  color: var(--color-warning);
+}
+
+.toast-info {
+  border-left-color: var(--color-accent-cyan);
+}
+
+.toast-info .toast-icon {
+  color: var(--color-accent-cyan);
+}
 
 @keyframes slideInRight {
   from {
     transform: translateX(100%);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -568,6 +601,7 @@
     opacity: 0;
     transform: scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
